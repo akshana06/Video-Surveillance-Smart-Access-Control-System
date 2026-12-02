@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Unknown Face Detected</title>
+    <style>
+     body {
+            font-family: Arial, sans-serif;
+            background-color: #fff0f0;
+            text-align: center;
+            padding: 30px;
+            }
+            h1 {
+            color: red;
+            animation: blink 1s infinite;
+  }
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+            }
+   .image-box {
+   margin-top: 20px;
+   }
+   .timestamp {
+    font-size: 18px;
+    margin-top: 10px;
+    color: #333;
+    }
+   </style>
+   </head>
+   <body>
+    <h1>⚠️ Unknown Person Detected!</h1>
+    <div class="image-box">
+        <img src="unknown/latest.jpg" alt="Unknown Face" width="200">
+        <p>Detected at: 2025-08-12 23-05-33</p>
+        <a href="summary_report.html" class="btn">📑 View Full Report</a>
+      </div>
+   <script>
+    // Auto-refresh timestamp from a text file every 3 seconds
+    function updateTimestamp() {
+    fetch('unknown_log.txt')
+      .then(response => response.text())
+      .then(data => {
+        const lines = data.trim().split('\n');
+        const lastLine = lines[lines.length - 1];
+        document.getElementById("timestamp").innerText = lastLine;
+        })	
+        .catch(err => {
+        document.getElementById("timestamp").innerText = "No data";
+        });
+      
+
+       }
+   setInterval(updateTimestamp, 3000);  // every 3 seconds
+   updateTimestamp();  // first load
+   </script>
+   </body>
+   </html>

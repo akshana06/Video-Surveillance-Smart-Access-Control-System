@@ -1,0 +1,20 @@
+# Local environment
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Personal/biometric data and generated outputs
+dataset/*
+!dataset/.gitkeep
+known/*
+!known/.gitkeep
+unknown/*
+!unknown/.gitkeep
+videos/*
+!videos/.gitkeep
+trainer/
+trainer.yml
+summary_report.html
+unknown_log.txt
+known_log.txt

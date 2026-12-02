@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Access Granted</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background:#015333;
+      font-family: "Segoe UI", Roboto, sans-serif;
+      color: #f1f1f1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: rgba(46, 199, 8, 0.08);
+      backdrop-filter: blur(12px);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+      max-width: 950px;
+      width: 95%;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .header {
+      font-size: 26px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 25px;
+      padding: 15px;
+      border-radius: 12px;
+      background: rgba(0, 255, 128, 0.15);
+      color: #fafffe;
+      border: 1px solid rgba(0, 255, 128, 0.3);
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 25px;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .image-box {
+      text-align: center;
+    }
+
+    .image-box img {
+      width: 180px;
+      height: 180px;
+      border-radius: 15px;
+      border: 2px solid #00ffc6;
+      object-fit: contain;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .image-box img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 24px rgba(0, 255, 200, 0.623);
+    }
+
+    .info {
+      width: 100%;
+      max-width: 300px;
+      font-size: 16px;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .info p {
+      margin: 8px 0;
+    }
+
+    .verified {
+      margin-top: 12px;
+      font-weight: bold;
+      color: #00ff99;
+      font-size: 18px;
+    }
+
+    .timestamp {
+      font-size: 14px;
+      margin-top: 8px;
+      color: #f3eeee;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">✅ Known Person Detected - Access Granted</div>
+    <div class="content">
+      <div class="image-box">
+        <img id="dataset-img" src="dataset/1/2.jpg" alt="Dataset Image">
+        <p>Dataset Image</p>
+      </div>
+      <div class="image-box">
+        <img id="detected-img" src="" alt="Detected Image">
+        <p>Detected Image</p>
+      </div>
+      <div class="info">
+        <p><strong>Name:</strong> <span id="name"></span></p>
+        <p><strong>Post:</strong> <span id="post"></span></p>
+        <p><strong>Gender:</strong> <span id="gender"></span></p>
+        <p><strong>Access:</strong> <span id="access"></span></p>
+        <p><strong>Confidence:</strong> <span id="confidence"></span>%</p>
+        <p class="verified"> Verified Access Granted</p>
+        <p class="timestamp">Timestamp: <span id="timestamp"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById('name').textContent = params.get('name') || 'Unknown';
+    document.getElementById('post').textContent = params.get('post') || '-';
+    document.getElementById('gender').textContent = params.get('gender') || '-';
+    document.getElementById('access').textContent = params.get('access') || 'NO';
+    document.getElementById('confidence').textContent = params.get('confidence') || '0';
+    document.getElementById('timestamp').textContent = params.get('timestamp') || '-';
+    document.getElementById('dataset-img').src = params.get('dataset') || 'default_dataset.jpg';
+    document.getElementById('detected-img').src = params.get('detected') || 'default_detected.jpg';
+  </script>
+</body>
+</html>
